@@ -1,0 +1,36 @@
+# 这是一个基本的工作流，帮助你开始使用 Actions
+
+名称: CI
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push or pull request events but only for the "main" branch
+  push:
+    分支: [ "主" ]
+  拉取请求:
+    分支: [ "主" ]
+
+  # 允许您从 Actions 标签页手动运行此工作流
+  workflow_dispatch:
+
+# 一个工作流运行由一个或多个作业组成，这些作业可以按顺序或并行运行。
+职位:
+  # 此工作流包含一个名为“build”的作业
+  构建:
+    # 该作业将在哪种类型的运行器上运行
+    运行于: ubuntu-latest
+
+    # 步骤代表将作为工作的一部分执行的任务序列
+    步骤:
+      # 在 $GITHUB_WORKSPACE 目录下检出你的仓库，以便你的作业能够访问它
+      - 使用: actions/checkout@v4
+
+      # 使用运行器 shell 执行单个命令
+      - 名称: 运行单行脚本
+        运行: echo Hello, world!
+
+      # 使用运行器 shell 执行一组命令
+      - 名称: 运行多行脚本
+        运行: |
+          echo 添加其他构建操作，
+          回显测试，并部署您的项目。
